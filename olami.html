@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Olami</title>
+  <link rel="icon" href="website/wp-content/uploads/2020/02/cropped-Asset-62x-32x32.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap">
+  <style>
+    :root {
+      --ink: #222;
+      --muted: #888;
+      --mint: #1de9b6;
+      --line: #ececec;
+      --footer: #222;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font-family: Poppins, "Segoe UI", sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 92px;
+      padding: 16px 6vw;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header img { height: 54px; width: auto; display: block; }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px 4px;
+    }
+
+    .nav a {
+      padding: 8px 16px;
+      color: #222;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+    }
+
+    .nav a:hover,
+    .nav a[aria-current="page"] { color: var(--mint); }
+
+    main { width: min(980px, calc(100% - 48px)); margin: 0 auto; padding: 72px 0 20px; }
+
+    .kicker {
+      margin: 0 0 18px;
+      color: var(--mint);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      margin: 0 0 28px;
+      font-size: 42px;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .group { margin-top: 54px; }
+
+    .group h2 {
+      margin: 0;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--ink);
+      color: var(--mint);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: none;
+    }
+
+    .project {
+      display: block;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .project span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .project em {
+      display: inline-block;
+      margin-top: 10px;
+      color: #222;
+      font-style: normal;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .project:hover em { color: var(--mint); }
+
+    .cta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 320px;
+      margin-top: 80px;
+    }
+
+    .cta-photo {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 36px;
+      background: #c8b59a url("website/wp-content/uploads/2019/08/home-bg-02-1-e1747059882769.jpg") center/cover no-repeat;
+      color: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      text-align: center;
+    }
+
+    .cta-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 48px 24px;
+      background: #f7f7f7;
+      text-align: center;
+    }
+
+    .cta-copy p {
+      margin: 0;
+      max-width: 12em;
+      font-size: 36px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 14px 28px;
+      background: var(--mint);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .button:hover { background: #17d7a6; }
+
+    footer {
+      background: var(--footer);
+      color: #fff;
+      padding: 50px 6vw 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 32px;
+      width: min(1100px, 100%);
+      margin: 0 auto;
+    }
+
+    footer img { height: 64px; width: auto; filter: invert(1); }
+
+    .social { display: flex; gap: 18px; margin-top: 22px; }
+
+    .social a {
+      display: grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+    }
+
+    .social svg { width: 16px; height: 16px; fill: #fff; }
+
+    footer h2 {
+      margin: 8px 0 16px;
+      color: var(--mint);
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    footer ul { margin: 0; padding: 0; list-style: none; }
+
+    footer li { margin: 8px 0; }
+
+    footer .menu a { color: #cfcfcf; font-size: 15px; }
+
+    footer .menu a:hover { color: #fff; }
+
+    .address { color: #cfcfcf; font-size: 15px; }
+
+    .copy {
+      margin: 36px 0 8px;
+      color: #9a9a9a;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 800px) {
+      .header { align-items: flex-start; flex-direction: column; }
+      .nav a { padding: 8px 10px; letter-spacing: 1.4px; }
+      h1 { font-size: 32px; }
+      .cta { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="https://olami.com.ng"><img src="website/wp-content/uploads/2020/02/cropped-Asset-52x-e1719419711863.png" alt="Olami"></a>
+    <nav class="nav">
+      <a href="https://olami.com.ng">Home</a>
+      <a href="https://olami.com.ng/about-me/">About Me</a>
+      <a href="olami.html" aria-current="page">Portfolio</a>
+      <a href="https://olami.com.ng/services/">Services</a>
+      <a href="https://olami.com.ng/contact-me/">Contact Me</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Projects</h1>
+
+    <section class="group" id="portfolio">
+      <h2>Portfolio</h2>
+      <a class="project" href="OlamiBlog/index.html">
+        <strong>Blog</strong>
+        <span>Writing on olami.com.ng</span>
+        <em>&gt; Open</em>
+      </a>
+      <a class="project" href="OlamiShop/index.html">
+        <strong>Shop</strong>
+        <span>Online store</span>
+        <em>&gt; Open</em>
+      </a>
+      <a class="project" href="car/index.html">
+        <strong>Car</strong>
+        <span>Car site</span>
+        <em>&gt; Open</em>
+      </a>
+    </section>
+
+    <section class="group" id="nonprofit">
+      <h2>Nonprofit</h2>
+      <a class="project" href="DAF%20Main/index.html">
+        <strong>Destiny Abroad Foundation</strong>
+        <span>Rule your destiny</span>
+        <em>&gt; Open</em>
+      </a>
+      <a class="project" href="DAF/index.html">
+        <strong>Heart to Crown</strong>
+        <span>Mental performance and sports counselling</span>
+        <em>&gt; Open</em>
+      </a>
+      <a class="project" href="DAF%21/index.html">
+        <strong>X Sport Management</strong>
+        <span>Sports management</span>
+        <em>&gt; Open</em>
+      </a>
+    </section>
+
+    <section class="group" id="healthcare">
+      <h2>Healthcare</h2>
+      <a class="project" href="HenPressCare/index.html">
+        <strong>HenPressCare</strong>
+        <span>Dignified disability care</span>
+        <em>&gt; Open</em>
+      </a>
+      <a class="project" href="HenPressCare1/index.html">
+        <strong>HenPressCare, second version</strong>
+        <span>Second layout of the care site</span>
+        <em>&gt; Open</em>
+      </a>
+      <a class="project" href="HenPressCare2/index.html">
+        <strong>HenPressCare, third version</strong>
+        <span>Third layout of the care site</span>
+        <em>&gt; Open</em>
+      </a>
+    </section>
+
+    <section class="group" id="food">
+      <h2>Food</h2>
+      <a class="project" href="Ages%20food%20Backery/index.html">
+        <strong>Ages Food Bakery</strong>
+        <span>Artisan breads and pastries</span>
+        <em>&gt; Open</em>
+      </a>
+      <a class="project" href="bbfresh%20kitchen/index.html">
+        <strong>Bbfresh Kitchenette</strong>
+        <span>Seafood kitchen</span>
+        <em>&gt; Open</em>
+      </a>
+      <a class="project" href="bbfreshseafood/index.html">
+        <strong>BBFresh Seafood</strong>
+        <span>Online seafood shop</span>
+        <em>&gt; Open</em>
+      </a>
+    </section>
+  </main>
+
+  <section class="cta">
+    <div class="cta-photo">we believe in creativity</div>
+    <div class="cta-copy">
+      <p>Start project with Olami?</p>
+      <a class="button" href="https://olami.com.ng/contact-me/">Contact Me</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <a href="https://olami.com.ng"><img src="website/wp-content/uploads/2020/02/cropped-Asset-52x-e1719419711863.png" alt="Olami"></a>
+        <div class="social">
+          <a href="https://www.facebook.com/share/tS2JKDjjsXVjGXMH/?mibextid=qi2Omg" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4V10c0-.6.4-1 1-1z"/></svg>
+          </a>
+          <a href="https://x.com/abisolaolaleka2?s=09" aria-label="Twitter">
+            <svg viewBox="0 0 24 24"><path d="M17.5 3h3.1l-6.8 7.8L22 21h-6.2l-4.8-6.3L5.7 21H2.6l7.3-8.4L2 3h6.3l4.4 5.8L17.5 3zm-1.1 16.2h1.7L7.7 4.7H5.9l10.5 14.5z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/olami_com_ng?igsh=cmJpc2w2cmFlcDM0" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 7.2A4.8 4.8 0 1 0 12 16.8 4.8 4.8 0 0 0 12 7.2zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zM17.4 6.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4.6c1.5 0 1.7 0 2.3.1.6 0 1 .1 1.3.3.4.1.6.3.9.6.3.3.5.5.6.9.2.3.3.8.3 1.3.1.6.1.8.1 2.3s0 1.7-.1 2.3c0 .6-.1 1-.3 1.3-.1.4-.3.6-.6.9-.3.3-.5.5-.9.6-.3.2-.8.3-1.3.3-.6.1-.8.1-2.3.1s-1.7 0-2.3-.1c-.6 0-1-.1-1.3-.3-.4-.1-.6-.3-.9-.6-.3-.3-.5-.5-.6-.9-.2-.3-.3-.8-.3-1.3-.1-.6-.1-.8-.1-2.3s0-1.7.1-2.3c0-.6.1-1 .3-1.3.1-.4.3-.6.6-.9.3-.3.5-.5.9-.6.3-.2.8-.3 1.3-.3.6-.1.8-.1 2.3-.1zm0-1.6c-1.5 0-1.7 0-2.4.1-.6 0-1.1.1-1.5.3-.4.2-.8.4-1.2.7-.3.4-.5.8-.7 1.2-.2.4-.3.9-.3 1.5-.1.6-.1.8-.1 2.4s0 1.7.1 2.4c0 .6.1 1.1.3 1.5.2.4.4.8.7 1.2.4.3.8.5 1.2.7.4.2.9.3 1.5.3.6.1.8.1 2.4.1s1.7 0 2.4-.1c.6 0 1.1-.1 1.5-.3.4-.2.8-.4 1.2-.7.3-.4.5-.8.7-1.2.2-.4.3-.9.3-1.5.1-.6.1-.8.1-2.4s0-1.7-.1-2.4c0-.6-.1-1.1-.3-1.5-.2-.4-.4-.8-.7-1.2-.4-.3-.8-.5-1.2-.7-.4-.2-.9-.3-1.5-.3-.6-.1-.8-.1-2.4-.1z"/></svg>
+          </a>
+          <a href="http://www.linkedin.com/in/olalekan-abisola-4994b1362" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M6.5 9H4V20h2.5V9zM5.2 4C4.3 4 3.6 4.7 3.6 5.6S4.3 7.2 5.2 7.2 6.8 6.5 6.8 5.6 6.1 4 5.2 4zM20 20h-2.5v-5.6c0-1.6-.6-2.6-2-2.6-1 0-1.6.7-1.9 1.4-.1.2-.1.6-.1.9V20H11V9h2.4v1.5c.4-.7 1.3-1.8 3.2-1.8 2.3 0 4 1.5 4 4.8V20z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="menu">
+        <h2>Menu</h2>
+        <ul>
+          <li><a href="https://olami.com.ng/about-me/">About me</a></li>
+          <li><a href="https://olami.com.ng/services/">Services</a></li>
+          <li><a href="olami.html">Portfolio</a></li>
+          <li><a href="https://olami.com.ng/contact-me/">Contact Me</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Address</h2>
+        <p class="address">Lagos, Nigeria</p>
+      </div>
+    </div>
+    <p class="copy">© 2025 Olami Ltd. All Rights Reserved</p>
+  </footer>
+</body>
+</html>
